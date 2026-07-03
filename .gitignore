@@ -1,0 +1,59 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Data warehouse (DuckDB)
+# CRITICAL: hf_momentum_v9.duckdb holds your EODHD API key in the user_settings
+# table AND is 300MB+ (over GitHub's 100MB limit). Never commit it.
+# ─────────────────────────────────────────────────────────────────────────────
+*.duckdb
+*.duckdb.wal
+*.duckdb.tmp/
+*.db
+*.sqlite
+*.sqlite3
+
+# ── Secrets / credentials ──────────────────────────────────────────────────────
+.env
+.env.*
+*.key
+*.pem
+secrets.*
+credentials.*
+*_secret*
+*_token*
+
+# ── Python ─────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ── Virtual environments ───────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ── Test / type / lint caches ──────────────────────────────────────────────────
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ── Notebooks ──────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+
+# ── Logs / temp artifacts ──────────────────────────────────────────────────────
+*.log
+*.tmp
+*.bak
+
+# ── OS / editor cruft ──────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

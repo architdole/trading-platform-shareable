@@ -1,0 +1,17 @@
+id: sweep_test
+strategy: dual_momentum
+notes: "Headless sweep CLI verification (cached tickers, offline-safe)."
+tags: ["test", "smoke"]
+parent_id: null
+git_commit: null
+params:
+  risky_tickers: [SPY.US, QQQ.US, IWM.US, GLD.US]
+  safe_tickers:  [BIL.US, AGG.US]
+  bench_ticker:  SPY.US
+  start_date:    "2008-01-01"
+  freq:          ME
+  periods_per_year: 12
+  lb_windows:    [3, 6, 12]
+  top_n:         2
+  plugin_name:   dual_momentum
+  stop_type:     "None"

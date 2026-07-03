@@ -1,0 +1,2 @@
+config,universe,start,end,CAGR_pct,Sharpe,MaxDD_pct,Calmar,AnnVol_pct,Sortino,n_trades,final_equity
+RS50_Top30_Monthly_12hard_14trail_15pyramid_buffer1.5_Nifty500,nifty500 (300 tickers),2010-01-01,2026-06-25,11.19,1.548,-13.15,0.85,7.12,1.9,9866,5735954.59

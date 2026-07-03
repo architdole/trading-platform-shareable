@@ -1,0 +1,35 @@
+# Automated Investment Engine — Python dependencies
+# Pinned to the known-good versions the app is validated against
+# (126 passing tests + clean boot under Python 3.12.x).
+#   pip install -r requirements.txt
+# Requires Python 3.12.x
+
+# ── Core data & numerics ──────────────────────────────────────────────
+pandas==3.0.3
+numpy==2.2.6
+requests==2.34.2
+
+# ── Market data ───────────────────────────────────────────────────────
+yfinance==1.4.1
+eodhd==1.0.32            # EODHD official client (used by eodhd_client.py)
+
+# ── TA indicators ─────────────────────────────────────────────────────
+pandas-ta==0.4.71b0     # 0.4.x line — numpy-2 / pandas-3 compatible
+
+# ── Database / cache ──────────────────────────────────────────────────
+duckdb==1.5.3
+
+# ── Config / settings ─────────────────────────────────────────────────
+PyYAML==6.0.3           # required by config_manager.py (was missing → fresh-env crash)
+python-dotenv==1.2.2
+
+# ── Visualisation & UI ────────────────────────────────────────────────
+streamlit==1.58.0
+plotly==6.8.0
+matplotlib==3.10.9      # pandas Styler.background_gradient (ranking tables)
+
+# ── Live broker (optional — only needed for AlpacaBroker in live_broker.py) ──
+# alpaca-py>=0.10
+
+# ── Backtesting acceleration (optional) ───────────────────────────────
+# vectorbt>=0.26

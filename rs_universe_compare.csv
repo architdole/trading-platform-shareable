@@ -1,0 +1,3 @@
+universe,n_tickers,rs_lookback,top_n,rebalance_freq,ema_fast,ema_slow,hard_stop_pct,trail_stop_pct,pyramid_trigger_pct,tranche_1_pct,rs_keep_mult,cagr,sharpe,max_dd,calmar,n_trades
+all_nse,668,100,20,QE,10,50,0.08,0.08,0.1,0.5,1.5,0.08513441564648305,1.6541092383211895,-0.0864369685275983,0.98493060430851,2746
+nifty500,300,100,20,QE,10,50,0.08,0.08,0.1,0.5,1.5,0.05096379235855597,1.1745681456710988,-0.13525053837287937,0.37681027352402247,2676
