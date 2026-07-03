@@ -1376,14 +1376,21 @@ def _build_weights(
         return pd.DataFrame(0.0, index=pm.index, columns=pm.columns)
 
     # ── Step 1: Relative ranking → top-N equal weight ────────────────────
-    # selection_mode controls the ranking signal (see _relative_rank_signal):
-    #   "momentum_zscore" (default) — composite z-score from _mom_score
-    #   "roc"                       — simple mean RoC across lb_windows
-    #   "sharpe"                    — risk-adjusted mean/vol across lb_windows
-    #   "rs_bharat"                 — BharatTrader RS slope vs bench
-    #   "blend"                     — average of zscore & rs_bharat ranks
+    # The ranking signal was proprietary and has been stripped.
+    # To use this legacy `_build_weights` path, implement your own ranking
+    # helper that takes (pm, p, mz_scores) and returns a rank DataFrame
+    # (1 = strongest across the row). See STRIPPED_NOTES.md.
+    # Alternatively, write a self-contained plugin that produces target
+    # weights directly and skip `_build_weights` entirely (recommended;
+    # see strategies/example_signal.py for the plugin API).
+    raise NotImplementedError(
+        "_build_weights: the ranking signal has been stripped from this "
+        "shareable repo. Implement your own signal inside a strategy plugin "
+        "and skip this helper. See STRIPPED_NOTES.md and "
+        "strategies/example_signal.py."
+    )
     mz_scores = mom[avail]
-    rank      = _relative_rank_signal(pm, p, mz_scores)
+    rank      = None  # was: _relative_rank_signal(pm, p, mz_scores) — REMOVED
     in_top   = (rank <= p.top_n)
     n_active = in_top.sum(axis=1).clip(lower=1)
     weights  = pd.DataFrame(0.0, index=pm.index, columns=avail)
@@ -3339,11 +3346,17 @@ if SHOW["bt"]:
 if SHOW["sig"]:
     with tab_sig:
         st.subheader("Live Signal")
-        # FIX #1: use_bond_alt_sidebar already defined before this block
-        with st.spinner("…"):
-            avail_now = [c for c in risky_list if c in prices_m.columns]
-            pm_sig    = prices_m[avail_now + safe_list].ffill() if avail_now else prices_m
-            mom_now   = _mom_score(pm_sig, BASE)
+        st.warning(
+            "⚠️ Live Signal tab is disabled in the stripped shareable repo — "
+            "the momentum scoring function it uses (`_mom_score`) was proprietary. "
+            "See STRIPPED_NOTES.md. Rewire this tab to your own signal to re-enable."
+        )
+        st.stop()
+        # (Unreachable — kept for reference; original code below would recompute
+        #  a live signal snapshot using the removed _mom_score.)
+        avail_now = [c for c in risky_list if c in prices_m.columns]
+        pm_sig    = prices_m[avail_now + safe_list].ffill() if avail_now else prices_m
+        mom_now   = None  # was: _mom_score(pm_sig, BASE) — REMOVED
             ml        = mom_now.iloc[-1] if not mom_now.empty else pd.Series(dtype=float)
             risky_rank = (
                 ml[avail_now].sort_values(ascending=False)
