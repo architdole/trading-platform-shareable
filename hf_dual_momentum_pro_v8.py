@@ -3351,66 +3351,6 @@ if SHOW["sig"]:
             "the momentum scoring function it uses (`_mom_score`) was proprietary. "
             "See STRIPPED_NOTES.md. Rewire this tab to your own signal to re-enable."
         )
-        st.stop()
-        # (Unreachable — kept for reference; original code below would recompute
-        #  a live signal snapshot using the removed _mom_score.)
-        avail_now = [c for c in risky_list if c in prices_m.columns]
-        pm_sig    = prices_m[avail_now + safe_list].ffill() if avail_now else prices_m
-        mom_now   = None  # was: _mom_score(pm_sig, BASE) — REMOVED
-            ml        = mom_now.iloc[-1] if not mom_now.empty else pd.Series(dtype=float)
-            risky_rank = (
-                ml[avail_now].sort_values(ascending=False)
-                if avail_now and all(c in ml.index for c in avail_now)
-                else pd.Series(dtype=float)
-            )
-            first = risky_list[0] if risky_list else None
-            tbill = safe_list[0]  if safe_list  else None
-            # Absolute momentum: primary risky vs T-bill (for signal display)
-            abs_ok = (
-                float(ml.get(first, -np.inf)) > float(ml.get(tbill, -np.inf))
-                if first and tbill else False
-            )
-            cur_reg = _regime(prices_m, BASE).iloc[-1]
-            signal  = "EQUITY (Risk-on)" if abs_ok and cur_reg != "BearOrHighVol" else "SAFE (Risk-off)"
-            if not signal.startswith("EQUITY") and use_bond_alt_sidebar and len(safe_list) >= 2:
-                safe_rec = (
-                    safe_list[1]
-                    if float(ml.get(safe_list[1], -np.inf)) > float(ml.get(safe_list[0], -np.inf))
-                    else safe_list[0]
-                )
-            else:
-                safe_rec = safe_list[0] if safe_list else "SAFE"
-
-        icon = {"BullLowVol":"🟢","BearOrHighVol":"🔴","Neutral":"🟡"}.get(cur_reg, "🟡")
-        top_rec = risky_rank.index[0] if len(risky_rank) > 0 else "—"
-        st.success(
-            f"**{prices_m.index[-1].date()}** → **{signal}** | "
-            f"Regime: {icon} **{cur_reg}** | "
-            f"Rec: **{safe_rec if not signal.startswith('EQUITY') else top_rec}**"
-        )
-        ca, cb = st.columns([3, 2])
-        with ca:
-            rows = [
-                {"Ticker": tk, "Region": T2R.get(tk,"?"), "Class": T2C.get(tk,"?"),
-                 "Norm Mom Score": round(float(ml.get(tk, np.nan)), 3)}
-                for tk in avail_now if tk in ml.index
-            ]
-            rdf = pd.DataFrame(rows)
-            if not rdf.empty:
-                st.dataframe(
-                    rdf.sort_values("Norm Mom Score", ascending=False).style
-                    .background_gradient(cmap="RdYlGn", subset=["Norm Mom Score"]),
-                    use_container_width=True,
-                )
-        with cb:
-            if len(risky_rank) > 0:
-                fig = go.Figure(go.Bar(
-                    x=risky_rank.index, y=risky_rank.values,
-                    marker_color=["#00c9a7" if v > 0 else "#ff4b4b" for v in risky_rank.values],
-                ))
-                fig.update_layout(template=DARK, height=320, showlegend=False,
-                                  title="Normalised Momentum Scores")
-                st.plotly_chart(fig, use_container_width=True)
 
 # ── Risk ──────────────────────────────────────────────────────────────────────
 if SHOW["risk"]:
